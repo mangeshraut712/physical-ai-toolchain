@@ -1,0 +1,16 @@
+name: Isolated PR 2291 CPU container validation
+on:
+  push:
+    branches: [validation/rl2291-cpu-20261217]
+permissions:
+  contents: read
+jobs:
+  rl-cpu-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Verify bootstrap controls
+        run: bash shared/ci/tests/smoke-import-bootstrap.sh
+      - name: Exercise actual RL CPU container path
+        run: bash shared/ci/smoke-image.sh rl --mode cpu
